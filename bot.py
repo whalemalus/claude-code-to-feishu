@@ -124,9 +124,19 @@ def call_claude_code(chat_id: str, user_message: str, user_msg_id: str):
     escaped_msg = user_message.replace("'", "'\\''")
 
     # Claude Code CLI 命令
-    # 注意：这里直接用 claude，假设系统已配置好 ANTHROPIC_API_KEY
+    # 从环境变量读取 API 配置（如果有的话）
+    api_key = os.getenv("ANTHROPIC_API_KEY", "")
+    base_url = os.getenv("ANTHROPIC_BASE_URL", "")
+    
+    env_prefix = ""
+    if api_key:
+        env_prefix += f"ANTHROPIC_API_KEY='{api_key}' "
+    if base_url:
+        env_prefix += f"ANTHROPIC_BASE_URL='{base_url}' "
+    
     shell_cmd = (
         f"cd '{work_dir}' && "
+        f"{env_prefix}"
         f"claude -p '{escaped_msg}' "
         f"--dangerously-skip-permissions "
         f"--output-format stream-json "
