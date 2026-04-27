@@ -2,6 +2,8 @@
 
 > **把你的 Claude Code 接入飞书 —— 5 分钟，零依赖。**
 
+[English](README.en.md) | [中文](README.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-green.svg)](https://www.python.org/)
 [![Feishu](https://img.shields.io/badge/Feishu-Bot-00D6B9.svg)](https://open.feishu.cn/)
